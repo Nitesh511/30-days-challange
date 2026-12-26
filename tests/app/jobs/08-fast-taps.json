@@ -1,0 +1,149 @@
+{
+ "url": "/",
+ "now": "2026-12-26T19:40",
+ "settle": 6000,
+ "out": ".look/tester",
+ "seed": {
+  "plan": {
+   "version": 1,
+   "startDay": "2026-12-22",
+   "tasks": [
+    {
+     "id": "t0",
+     "title": "Exercise",
+     "from": "2026-12-22"
+    },
+    {
+     "id": "t1",
+     "title": "Drink water",
+     "from": "2026-12-22"
+    },
+    {
+     "id": "t2",
+     "title": "Read",
+     "from": "2026-12-22"
+    }
+   ],
+   "done": {
+    "2026-12-22": [
+     "t0",
+     "t1",
+     "t2"
+    ],
+    "2026-12-23": [
+     "t0",
+     "t1",
+     "t2"
+    ],
+    "2026-12-24": [
+     "t0",
+     "t1",
+     "t2"
+    ],
+    "2026-12-25": [
+     "t0",
+     "t1",
+     "t2"
+    ]
+   },
+   "rest": [],
+   "reminder": {
+    "on": false,
+    "hour": 20,
+    "minute": 0
+   },
+   "sound": false
+  }
+ },
+ "steps": [
+  {
+   "tapLabel": "Exercise",
+   "wait": 0
+  },
+  {
+   "tapLabel": "Exercise",
+   "wait": 0
+  },
+  {
+   "tapLabel": "Exercise",
+   "wait": 900,
+   "shot": "08-three"
+  },
+  {
+   "js": "(()=>{let v;try{v=(JSON.parse(localStorage.getItem('plan')||'null')?.done?.['2026-12-26']??[]).length}catch(e){v=String(e)}return (JSON.stringify(v)===\"1\"?'ok   ':'FAIL ')+\"three quick taps = crossed\"+' -> '+JSON.stringify(v)})()"
+  },
+  {
+   "tapLabel": "Drink water",
+   "wait": 0
+  },
+  {
+   "tapLabel": "Drink water",
+   "wait": 900
+  },
+  {
+   "js": "(()=>{let v;try{v=(JSON.parse(localStorage.getItem('plan')||'null')?.done?.['2026-12-26']??[]).length}catch(e){v=String(e)}return (JSON.stringify(v)===\"1\"?'ok   ':'FAIL ')+\"two quick taps = not crossed\"+' -> '+JSON.stringify(v)})()"
+  },
+  {
+   "tapLabel": "Drink water",
+   "wait": 0
+  },
+  {
+   "tapLabel": "Read",
+   "wait": 60
+  },
+  {
+   "tapLabel": "Go to January",
+   "wait": 2500,
+   "shot": "08-turned-during-x"
+  },
+  {
+   "js": "(()=>{let v;try{v=(JSON.parse(localStorage.getItem('plan')||'null')?.done?.['2026-12-26']??[]).length}catch(e){v=String(e)}return (JSON.stringify(v)===\"3\"?'ok   ':'FAIL ')+\"all saved\"+' -> '+JSON.stringify(v)})()"
+  },
+  {
+   "tapLabel": "Back to today",
+   "wait": 2500,
+   "shot": "08-back"
+  },
+  {
+   "tap": [
+    346,
+    62
+   ],
+   "wait": 0
+  },
+  {
+   "tap": [
+    346,
+    62
+   ],
+   "wait": 0
+  },
+  {
+   "tap": [
+    346,
+    62
+   ],
+   "wait": 0
+  },
+  {
+   "wait": 2500,
+   "shot": "08-three-months"
+  },
+  {
+   "js": "'page: '+[...document.querySelectorAll('[role=heading]')].map(e=>e.getAttribute('aria-label')||e.textContent).join(' | ')"
+  },
+  {
+   "tapLabel": "Back to today",
+   "wait": 60
+  },
+  {
+   "tapLabel": "Go to",
+   "wait": 60
+  },
+  {
+   "tapLabel": "Go to",
+   "wait": 2500,
+   "shot": "08-end"
+  }
+ ]
+}

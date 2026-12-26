@@ -1,0 +1,126 @@
+{
+ "url": "/",
+ "now": "2026-12-26T19:40",
+ "settle": 6000,
+ "out": ".look/tester",
+ "seed": {
+  "plan": {
+   "version": 1,
+   "startDay": "2026-12-22",
+   "tasks": [
+    {
+     "id": "t0",
+     "title": "Exercise",
+     "from": "2026-12-22"
+    },
+    {
+     "id": "t1",
+     "title": "Drink water",
+     "from": "2026-12-22"
+    },
+    {
+     "id": "t2",
+     "title": "Read",
+     "from": "2026-12-22"
+    }
+   ],
+   "done": {
+    "2026-12-22": [
+     "t0",
+     "t1",
+     "t2"
+    ],
+    "2026-12-23": [
+     "t0",
+     "t1",
+     "t2"
+    ],
+    "2026-12-24": [
+     "t0",
+     "t1",
+     "t2"
+    ]
+   },
+   "rest": [],
+   "reminder": {
+    "on": false,
+    "hour": 20,
+    "minute": 0
+   },
+   "sound": false
+  }
+ },
+ "steps": [
+  {
+   "shot": "03-missed"
+  },
+  {
+   "tapLabel": "27 December",
+   "wait": 600
+  },
+  {
+   "tapLabel": "20 December",
+   "wait": 600
+  },
+  {
+   "js": "(()=>{let v;try{v=Object.keys(JSON.parse(localStorage.getItem('plan')||'null').done).length}catch(e){v=String(e)}return (JSON.stringify(v)===\"3\"?'ok   ':'FAIL ')+\"future and early days do nothing\"+' -> '+JSON.stringify(v)})()"
+  },
+  {
+   "tapLabel": "25 December",
+   "wait": 900,
+   "shot": "03-sheet"
+  },
+  {
+   "js": "void[...document.querySelectorAll('[role=checkbox]')].filter(e=>e.getAttribute('aria-label')===\"Exercise\").pop().setAttribute('aria-label','SHEET '+\"Exercise\")"
+  },
+  {
+   "tapLabel": "SHEET Exercise",
+   "wait": 600
+  },
+  {
+   "js": "void document.querySelector('[aria-label^=\"SHEET \"]')?.setAttribute('aria-label',\"Exercise\")"
+  },
+  {
+   "js": "void[...document.querySelectorAll('[role=checkbox]')].filter(e=>e.getAttribute('aria-label')===\"Drink water\").pop().setAttribute('aria-label','SHEET '+\"Drink water\")"
+  },
+  {
+   "tapLabel": "SHEET Drink water",
+   "wait": 600
+  },
+  {
+   "js": "void document.querySelector('[aria-label^=\"SHEET \"]')?.setAttribute('aria-label',\"Drink water\")"
+  },
+  {
+   "js": "void[...document.querySelectorAll('[role=checkbox]')].filter(e=>e.getAttribute('aria-label')===\"Read\").pop().setAttribute('aria-label','SHEET '+\"Read\")"
+  },
+  {
+   "tapLabel": "SHEET Read",
+   "wait": 900,
+   "shot": "03-crossed"
+  },
+  {
+   "js": "void document.querySelector('[aria-label^=\"SHEET \"]')?.setAttribute('aria-label',\"Read\")"
+  },
+  {
+   "js": "(()=>{let v;try{v=(JSON.parse(localStorage.getItem('plan')||'null')?.done?.['2026-12-25']??[]).length}catch(e){v=String(e)}return (JSON.stringify(v)===\"3\"?'ok   ':'FAIL ')+\"yesterday crossed\"+' -> '+JSON.stringify(v)})()"
+  },
+  {
+   "js": "(()=>{let v;try{v=(JSON.parse(localStorage.getItem('plan')||'null')?.done?.['2026-12-26']??[]).length}catch(e){v=String(e)}return (JSON.stringify(v)===\"0\"?'ok   ':'FAIL ')+\"today untouched\"+' -> '+JSON.stringify(v)})()"
+  },
+  {
+   "js": "void[...document.querySelectorAll('[aria-label=\"Close\"]')].pop().setAttribute('aria-label','SHUT')"
+  },
+  {
+   "tapLabel": "SHUT",
+   "wait": 700,
+   "shot": "03-x-coming"
+  },
+  {
+   "wait": 1500,
+   "shot": "03-closed"
+  },
+  {
+   "js": "(()=>{let v;try{v=(document.body.innerText.includes(\"4 days in a row\")||[...document.querySelectorAll('[aria-label]')].some(e=>e.getAttribute('aria-label').includes(\"4 days in a row\")))}catch(e){v=String(e)}return (JSON.stringify(v)===\"true\"?'ok   ':'FAIL ')+\"row of 4\"+' -> '+JSON.stringify(v)})()"
+  }
+ ]
+}

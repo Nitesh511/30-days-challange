@@ -1,0 +1,36 @@
+{
+ "url": "/",
+ "now": "2026-12-26T19:40",
+ "settle": 6000,
+ "out": ".look/tester",
+ "seed": {
+  "plan": "{\"version\":1,\"startDay\":\"2026-12-22\",\"tasks\":[{\"id\":\"t0\",\"title\":\"Exercise\",\"from\":\"2026-12-22\"},{\"id\":\"t1\",\"title\":\"Drink water\",\"from\":\"2026-12-22\"},{\"id\":\"t2\",\"title\":\"Read\",\"from\":\"2026-12-22\"}],\""
+ },
+ "steps": [
+  {
+   "shot": "11-broken"
+  },
+  {
+   "js": "(()=>{let v;try{v=localStorage.getItem('plan-broken').length}catch(e){v=String(e)}return (JSON.stringify(v)===\"200\"?'ok   ':'FAIL ')+\"broken text is kept aside\"+' -> '+JSON.stringify(v)})()"
+  },
+  {
+   "tapLabel": "Your first daily task",
+   "wait": 300
+  },
+  {
+   "js": "void document.activeElement.select?.()"
+  },
+  {
+   "type": "New",
+   "wait": 150
+  },
+  {
+   "key": "Enter",
+   "wait": 800,
+   "shot": "11-goes-on"
+  },
+  {
+   "js": "(()=>{let v;try{v=JSON.parse(localStorage.getItem('plan')||'null').tasks.filter(t=>!t.until).map(t=>t.title)}catch(e){v=String(e)}return (JSON.stringify(v)===\"[\\\"New\\\"]\"?'ok   ':'FAIL ')+\"works again\"+' -> '+JSON.stringify(v)})()"
+  }
+ ]
+}

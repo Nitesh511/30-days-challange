@@ -1,0 +1,156 @@
+{
+ "url": "/",
+ "now": "2026-12-26T19:40",
+ "settle": 6000,
+ "out": ".look/tester",
+ "seed": {
+  "plan": {
+   "version": 1,
+   "startDay": "2026-12-22",
+   "tasks": [
+    {
+     "id": "t0",
+     "title": "Exercise",
+     "from": "2026-12-22"
+    },
+    {
+     "id": "t1",
+     "title": "Drink water",
+     "from": "2026-12-22"
+    },
+    {
+     "id": "t2",
+     "title": "Read",
+     "from": "2026-12-22"
+    }
+   ],
+   "done": {
+    "2026-12-22": [
+     "t0",
+     "t1",
+     "t2"
+    ],
+    "2026-12-23": [
+     "t0",
+     "t1",
+     "t2"
+    ],
+    "2026-12-24": [
+     "t0",
+     "t1",
+     "t2"
+    ],
+    "2026-12-25": [
+     "t0",
+     "t1",
+     "t2"
+    ]
+   },
+   "rest": [],
+   "reminder": {
+    "on": false,
+    "hour": 20,
+    "minute": 0
+   },
+   "sound": false
+  }
+ },
+ "steps": [
+  {
+   "tapLabel": "Change Exercise",
+   "wait": 500,
+   "shot": "06-edit"
+  },
+  {
+   "js": "void document.activeElement.select?.()"
+  },
+  {
+   "type": "व्यायाम गर्ने",
+   "wait": 150
+  },
+  {
+   "key": "Enter",
+   "wait": 800,
+   "shot": "06-nepali"
+  },
+  {
+   "js": "(()=>{let v;try{v=JSON.parse(localStorage.getItem('plan')||'null').tasks.filter(t=>!t.until).map(t=>t.title)}catch(e){v=String(e)}return (JSON.stringify(v)===\"[\\\"व्यायाम गर्ने\\\",\\\"Drink water\\\",\\\"Read\\\"]\"?'ok   ':'FAIL ')+\"renamed\"+' -> '+JSON.stringify(v)})()"
+  },
+  {
+   "tapLabel": "Change Read",
+   "wait": 500
+  },
+  {
+   "js": "void document.activeElement.select()"
+  },
+  {
+   "type": "Read a book"
+  },
+  {
+   "tapLabel": "Save",
+   "wait": 700
+  },
+  {
+   "js": "(()=>{let v;try{v=JSON.parse(localStorage.getItem('plan')||'null').tasks.filter(t=>!t.until).map(t=>t.title)[2]}catch(e){v=String(e)}return (JSON.stringify(v)===\"\\\"Read a book\\\"\"?'ok   ':'FAIL ')+\"saved with the button\"+' -> '+JSON.stringify(v)})()"
+  },
+  {
+   "tapLabel": "Change Drink water",
+   "wait": 500
+  },
+  {
+   "js": "void document.activeElement.select?.()"
+  },
+  {
+   "type": "   ",
+   "wait": 150
+  },
+  {
+   "key": "Enter",
+   "wait": 700,
+   "shot": "06-empty"
+  },
+  {
+   "js": "(()=>{let v;try{v=JSON.parse(localStorage.getItem('plan')||'null').tasks.filter(t=>!t.until).map(t=>t.title)[1]}catch(e){v=String(e)}return (JSON.stringify(v)===\"\\\"Drink water\\\"\"?'ok   ':'FAIL ')+\"an empty name changes nothing\"+' -> '+JSON.stringify(v)})()"
+  },
+  {
+   "tapLabel": "Change Drink water",
+   "wait": 500
+  },
+  {
+   "js": "void document.activeElement.select()"
+  },
+  {
+   "type": "Water"
+  },
+  {
+   "tapLabel": "व्यायाम गर्ने",
+   "wait": 900,
+   "shot": "06-tap-other"
+  },
+  {
+   "js": "(()=>{let v;try{v=JSON.parse(localStorage.getItem('plan')||'null').tasks.filter(t=>!t.until).map(t=>t.title)[1]}catch(e){v=String(e)}return (JSON.stringify(v)===\"\\\"Water\\\"\"?'ok   ':'FAIL ')+\"saved by tapping elsewhere\"+' -> '+JSON.stringify(v)})()"
+  },
+  {
+   "js": "'and that tap crossed: '+JSON.stringify(JSON.parse(localStorage.getItem('plan')||'null').done['2026-12-26']??[])"
+  },
+  {
+   "tapLabel": "Add a task",
+   "wait": 500
+  },
+  {
+   "js": "void document.activeElement.select?.()"
+  },
+  {
+   "type": "बिहान एक गिलास पानी पिउने",
+   "wait": 150
+  },
+  {
+   "key": "Enter",
+   "wait": 900,
+   "shot": "06-new"
+  },
+  {
+   "js": "(()=>{let v;try{v=JSON.parse(localStorage.getItem('plan')||'null').tasks.filter(t=>!t.until).map(t=>t.title)[3]}catch(e){v=String(e)}return (JSON.stringify(v)===\"\\\"बिहान एक गिलास पानी पिउने\\\"\"?'ok   ':'FAIL ')+\"new Nepali task\"+' -> '+JSON.stringify(v)})()"
+  }
+ ]
+}

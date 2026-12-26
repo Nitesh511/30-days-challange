@@ -1,0 +1,55 @@
+{
+ "url": "/",
+ "now": "2026-12-26T19:40",
+ "settle": 6000,
+ "out": ".look/tester",
+ "reduce": true,
+ "steps": [
+  {
+   "shot": "10-empty"
+  },
+  {
+   "js": "(()=>{let v;try{v=[...document.querySelectorAll('#root *')].filter(e=>{const r=e.getBoundingClientRect();return r.width&&(r.right>innerWidth+1||r.left<-1)&&e.innerText?.trim()}).map(e=>e.innerText.slice(0,30))}catch(e){v=String(e)}return (JSON.stringify(v)===\"[]\"?'ok   ':'FAIL ')+\"nothing wider than the screen\"+' -> '+JSON.stringify(v)})()"
+  },
+  {
+   "js": "(()=>{let v;try{v=[...document.querySelectorAll('[role=button],[role=checkbox],[role=switch],button,input')].filter(e=>!e.closest('[aria-hidden=true]')).filter(e=>{const r=e.getBoundingClientRect();return r.width&&(r.width<(innerWidth<350?41:44)||r.height<44||!(e.getAttribute('aria-label')||e.placeholder||e.textContent.trim()))}).map(e=>[e.getAttribute('aria-label')||e.textContent.slice(0,20),Math.round(e.getBoundingClientRect().width),Math.round(e.getBoundingClientRect().height)])}catch(e){v=String(e)}return (JSON.stringify(v)===\"[]\"?'ok   ':'FAIL ')+\"every button has a label and is at least 44 high and wide (41 wide for a square at 320)\"+' -> '+JSON.stringify(v)})()"
+  },
+  {
+   "tapLabel": "Your first daily task",
+   "wait": 400
+  },
+  {
+   "js": "void document.activeElement.select?.()"
+  },
+  {
+   "type": "Exercise",
+   "wait": 150
+  },
+  {
+   "key": "Enter",
+   "wait": 900,
+   "shot": "10-first"
+  },
+  {
+   "js": "(()=>{let v;try{v=JSON.parse(localStorage.getItem('plan')||'null').tasks.filter(t=>!t.until).map(t=>t.title)}catch(e){v=String(e)}return (JSON.stringify(v)===\"[\\\"Exercise\\\"]\"?'ok   ':'FAIL ')+\"one task saved\"+' -> '+JSON.stringify(v)})()"
+  },
+  {
+   "js": "(()=>{let v;try{v=JSON.parse(localStorage.getItem('plan')||'null').startDay}catch(e){v=String(e)}return (JSON.stringify(v)===\"\\\"2026-12-26\\\"\"?'ok   ':'FAIL ')+\"day 1 is today\"+' -> '+JSON.stringify(v)})()"
+  },
+  {
+   "js": "(()=>{let v;try{v=JSON.parse(localStorage.getItem('plan')||'null').reminder.on}catch(e){v=String(e)}return (JSON.stringify(v)===\"false\"?'ok   ':'FAIL ')+\"reminder stays off\"+' -> '+JSON.stringify(v)})()"
+  },
+  {
+   "tapLabel": "26 December",
+   "wait": 80,
+   "shot": "10-at-once"
+  },
+  {
+   "wait": 1500,
+   "shot": "10-later"
+  },
+  {
+   "js": "(()=>{let v;try{v=(JSON.parse(localStorage.getItem('plan')||'null')?.done?.['2026-12-26']??[]).length}catch(e){v=String(e)}return (JSON.stringify(v)===\"1\"?'ok   ':'FAIL ')+\"crossed\"+' -> '+JSON.stringify(v)})()"
+  }
+ ]
+}

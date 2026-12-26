@@ -1,0 +1,147 @@
+{
+ "url": "/",
+ "now": "2026-12-26T19:40",
+ "settle": 6000,
+ "out": ".look/tester",
+ "seed": {
+  "plan": {
+   "version": 1,
+   "startDay": "2026-12-25",
+   "tasks": [
+    {
+     "id": "t0",
+     "title": "Task 1",
+     "from": "2026-12-25"
+    },
+    {
+     "id": "t1",
+     "title": "Task 2",
+     "from": "2026-12-25"
+    },
+    {
+     "id": "t2",
+     "title": "Task 3",
+     "from": "2026-12-25"
+    },
+    {
+     "id": "t3",
+     "title": "Task 4",
+     "from": "2026-12-25"
+    },
+    {
+     "id": "t4",
+     "title": "Task 5",
+     "from": "2026-12-25"
+    },
+    {
+     "id": "t5",
+     "title": "Task 6",
+     "from": "2026-12-25"
+    },
+    {
+     "id": "t6",
+     "title": "Task 7",
+     "from": "2026-12-25"
+    },
+    {
+     "id": "t7",
+     "title": "Task 8",
+     "from": "2026-12-25"
+    },
+    {
+     "id": "t8",
+     "title": "Task 9",
+     "from": "2026-12-25"
+    },
+    {
+     "id": "t9",
+     "title": "Task 10",
+     "from": "2026-12-25"
+    },
+    {
+     "id": "t10",
+     "title": "Task 11",
+     "from": "2026-12-25"
+    }
+   ],
+   "done": {
+    "2026-12-25": [
+     "t0",
+     "t1",
+     "t2",
+     "t3",
+     "t4",
+     "t5",
+     "t6",
+     "t7",
+     "t8",
+     "t9",
+     "t10"
+    ]
+   },
+   "rest": [],
+   "reminder": {
+    "on": false,
+    "hour": 20,
+    "minute": 0
+   },
+   "sound": false
+  }
+ },
+ "steps": [
+  {
+   "js": "void[...document.querySelectorAll('[role=button]')].find(e=>e.textContent==='Add a task').scrollIntoView({block:'center'})",
+   "wait": 500
+  },
+  {
+   "tapLabel": "Add a task",
+   "wait": 700,
+   "shot": "07-adding"
+  },
+  {
+   "js": "void document.activeElement.select?.()"
+  },
+  {
+   "type": "Twelve",
+   "wait": 150
+  },
+  {
+   "key": "Enter",
+   "wait": 900,
+   "shot": "07-twelve"
+  },
+  {
+   "js": "(()=>{let v;try{v=JSON.parse(localStorage.getItem('plan')||'null').tasks.filter(t=>!t.until).map(t=>t.title).length}catch(e){v=String(e)}return (JSON.stringify(v)===\"12\"?'ok   ':'FAIL ')+\"12 tasks\"+' -> '+JSON.stringify(v)})()"
+  },
+  {
+   "js": "(()=>{let v;try{v=(document.body.innerText.includes(\"The list is full with 12 tasks\")||[...document.querySelectorAll('[aria-label]')].some(e=>e.getAttribute('aria-label').includes(\"The list is full with 12 tasks\")))}catch(e){v=String(e)}return (JSON.stringify(v)===\"true\"?'ok   ':'FAIL ')+\"says it is full\"+' -> '+JSON.stringify(v)})()"
+  },
+  {
+   "js": "(()=>{let v;try{v=document.activeElement.tagName}catch(e){v=String(e)}return (JSON.stringify(v)===\"\\\"INPUT\\\"\"?'ok   ':'FAIL ')+\"the writing line stays open\"+' -> '+JSON.stringify(v)})()"
+  },
+  {
+   "js": "'inputs: '+JSON.stringify([...document.querySelectorAll('input')].map(i=>i.value))+' focus '+document.activeElement.tagName"
+  },
+  {
+   "js": "(()=>{let v;try{v=(()=>{const e=[...document.querySelectorAll('#root *')].filter(e=>e.textContent.startsWith('The list is full')).pop().getBoundingClientRect();return e.top>=0&&e.bottom<=innerHeight})()}catch(e){v=String(e)}return (JSON.stringify(v)===\"true\"?'ok   ':'FAIL ')+\"and the person can see that without scrolling\"+' -> '+JSON.stringify(v)})()"
+  },
+  {
+   "js": "void document.activeElement.select?.()"
+  },
+  {
+   "type": "Thirteen",
+   "wait": 150
+  },
+  {
+   "key": "Enter",
+   "wait": 900,
+   "shot": "07-thirteen"
+  },
+  {
+   "js": "(()=>{let v;try{v=JSON.parse(localStorage.getItem('plan')||'null').tasks.filter(t=>!t.until).map(t=>t.title).length}catch(e){v=String(e)}return (JSON.stringify(v)===\"12\"?'ok   ':'FAIL ')+\"still 12\"+' -> '+JSON.stringify(v)})()"
+  },
+  {
+   "js": "(()=>{let v;try{v=[...document.querySelectorAll('input')].map(i=>i.value)}catch(e){v=String(e)}return (JSON.stringify(v)===\"[\\\"Thirteen\\\"]\"?'ok   ':'FAIL ')+\"the words of a 13th stay\"+' -> '+JSON.stringify(v)})()"
+  }
+ ]
+}

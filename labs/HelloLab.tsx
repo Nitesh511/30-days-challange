@@ -1,0 +1,4 @@
+import { Canvas, Circle } from '@shopify/react-native-skia';
+export default function HelloLab() {
+  return <Canvas style={{ width: 200, height: 200 }}><Circle cx={100} cy={100} r={60} color="#c21f2b" /></Canvas>;
+}

@@ -1,0 +1,112 @@
+{
+ "url": "/",
+ "now": "2026-12-26T19:40",
+ "settle": 6000,
+ "out": ".look/tester",
+ "w": 392,
+ "h": 850,
+ "dark": false,
+ "seed": {
+  "plan": {
+   "version": 1,
+   "startDay": "2026-12-17",
+   "tasks": [
+    {
+     "id": "t0",
+     "title": "Exercise for thirty minutes before dinner, then stretch well",
+     "from": "2026-12-17"
+    },
+    {
+     "id": "t1",
+     "title": "व्यायाम गर्ने र बिहान पानी पिउने, हरेक दिन तीस मिनेट",
+     "from": "2026-12-17"
+    },
+    {
+     "id": "t2",
+     "title": "SupercalifragilisticexpialidociousSupercalifragilisticexpial",
+     "from": "2026-12-17"
+    },
+    {
+     "id": "t3",
+     "title": "Push ups 💪🏽 👨‍👩‍👧",
+     "from": "2026-12-17"
+    }
+   ],
+   "done": {
+    "2026-12-17": [
+     "t0",
+     "t1",
+     "t2",
+     "t3"
+    ],
+    "2026-12-18": [
+     "t0",
+     "t1",
+     "t2",
+     "t3"
+    ],
+    "2026-12-19": [
+     "t0",
+     "t1",
+     "t2",
+     "t3"
+    ],
+    "2026-12-21": [
+     "t0",
+     "t1",
+     "t2",
+     "t3"
+    ],
+    "2026-12-22": [
+     "t0",
+     "t1",
+     "t2",
+     "t3"
+    ],
+    "2026-12-24": [
+     "t0",
+     "t1",
+     "t2",
+     "t3"
+    ],
+    "2026-12-25": [
+     "t0",
+     "t1",
+     "t2",
+     "t3"
+    ]
+   },
+   "rest": [],
+   "reminder": {
+    "on": false,
+    "hour": 20,
+    "minute": 0
+   },
+   "sound": false
+  }
+ },
+ "steps": [
+  {
+   "shot": "20-392-light"
+  },
+  {
+   "js": "(()=>{let v;try{v=[...document.querySelectorAll('#root *')].filter(e=>{const r=e.getBoundingClientRect();return r.width&&(r.right>innerWidth+1||r.left<-1)&&e.innerText?.trim()}).map(e=>e.innerText.slice(0,30))}catch(e){v=String(e)}return (JSON.stringify(v)===\"[]\"?'ok   ':'FAIL ')+\"nothing wider than the screen\"+' -> '+JSON.stringify(v)})()"
+  },
+  {
+   "js": "(()=>{let v;try{v=[...document.querySelectorAll('[role=button],[role=checkbox],[role=switch],button,input')].filter(e=>!e.closest('[aria-hidden=true]')).filter(e=>{const r=e.getBoundingClientRect();return r.width&&(r.width<(innerWidth<350?41:44)||r.height<44||!(e.getAttribute('aria-label')||e.placeholder||e.textContent.trim()))}).map(e=>[e.getAttribute('aria-label')||e.textContent.slice(0,20),Math.round(e.getBoundingClientRect().width),Math.round(e.getBoundingClientRect().height)])}catch(e){v=String(e)}return (JSON.stringify(v)===\"[]\"?'ok   ':'FAIL ')+\"every button has a label and is at least 44 high and wide (41 wide for a square at 320)\"+' -> '+JSON.stringify(v)})()"
+  },
+  {
+   "tapLabel": "26 December",
+   "wait": 3000,
+   "shot": "20-392-light-done"
+  },
+  {
+   "tapLabel": "Settings",
+   "wait": 900,
+   "shot": "20-392-light-settings"
+  },
+  {
+   "js": "(()=>{let v;try{v=[...document.querySelectorAll('#root *')].filter(e=>{const r=e.getBoundingClientRect();return r.width&&(r.right>innerWidth+1||r.left<-1)&&e.innerText?.trim()}).map(e=>e.innerText.slice(0,30))}catch(e){v=String(e)}return (JSON.stringify(v)===\"[]\"?'ok   ':'FAIL ')+\"nothing wider than the screen\"+' -> '+JSON.stringify(v)})()"
+  }
+ ]
+}

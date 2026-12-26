@@ -1,0 +1,90 @@
+// Snapshot of the app marker (src/motion/ink.ts), so the icon is crossed off with the same ink.
+uniform float4 lineA; uniform float4 bendA; uniform float4 feltA; uniform float4 endA;
+uniform float4 lineB; uniform float4 bendB; uniform float4 feltB; uniform float4 endB;
+uniform float2 head;   // how far each stroke has come, 0..1; below 0 = the pen has not landed
+uniform float2 rest;   // 1 = the pen has stopped and the ink has gone in
+uniform float3 take;   // -log of the ink colour
+uniform float strength;
+
+float hash(float2 p) {
+  float3 q = fract(float3(p.x, p.y, p.x) * 0.1031);
+  q += dot(q, q.yzx + 33.33);
+  return fract((q.x + q.y) * q.z);
+}
+float noise(float2 p) {
+  float2 i = floor(p); float2 f = fract(p);
+  f = f * f * (3.0 - 2.0 * f);
+  return mix(mix(hash(i), hash(i + float2(1.0, 0.0)), f.x), mix(hash(i + float2(0.0, 1.0)), hash(i + float2(1.0, 1.0)), f.x), f.y);
+}
+
+// line: from, to.  bend: bow, s-curve, start of noise, slant of the tip.  felt: half width, dryness, pool at start, pool at end.  end: corner, flick, side of the drier edge, -
+float layer(float2 p, float4 line, float4 bend, float4 felt, float4 end, float h, float still, float grain, float fibre) {
+  if (h < 0.0) return 0.0;
+  float2 run = line.zw - line.xy;
+  float len = length(run);
+  float2 dir = run / len;
+  float2 rel = p - line.xy;
+  float along = dot(rel, dir);
+  float s = clamp(along / len, 0.0, 1.0);
+  float hw = felt.x;
+  float off = bend.z;
+  float side = dir.x * rel.y - dir.y * rel.x;
+  side -= bend.x * 4.0 * s * (1.0 - s) + bend.y * sin(6.2832 * s) + (noise(float2(s * 4.0 + off, 3.7)) - 0.5) * hw * 0.28;
+
+  // Speed of the hand: slow where it lands and stops, quickest a little after the middle.
+  float u = pow(s, 0.88);
+  float speed = pow(clamp(4.0 * u * (1.0 - u), 0.0, 1.0), 0.7);
+  float reach = h * len;
+  float back = reach - along;
+
+  float start = exp(-pow(max(along + hw * 0.2, 0.0) / (hw * 1.15), 2.0));
+  float stop = exp(-pow(max(back + hw * 0.2, 0.0) / (hw * 1.05), 2.0)) * still;
+
+  // Fast = lighter pressure = a little thinner. The felt spreads where it stands.
+  float w = hw * (1.0 - 0.13 * speed + 0.07 * start * felt.z + 0.08 * stop * felt.w - end.y * 0.30 * smoothstep(0.62, 1.0, s));
+  w *= 1.0 + 0.10 * (noise(float2(along / (hw * 3.2) + off, side > 0.0 ? 11.0 : 23.0)) - 0.5);
+
+  // Blunt tip, cut at an angle.
+  float a = along + side * bend.w;
+  float2 q = abs(float2(a - reach * 0.5, side)) - float2(reach * 0.5 + hw * 0.62, w);
+  float corner = min(end.x * hw, reach * 0.5 + hw * 0.6);
+  q += corner;
+  float d = length(max(q, 0.0)) + min(max(q.x, q.y), 0.0) - corner;
+
+  // Edge: the tooth of the paper and small fibres that pull ink out.
+  float rough = (noise(float2(along * 1.15 + off * 3.0, side > 0.0 ? 5.0 : 41.0)) - 0.5) * 0.42 + (grain - 0.5) * 0.55;
+  float e = d + rough * (0.55 + 0.5 * speed);
+  float body = 1.0 - smoothstep(-0.34, 0.30, e);
+  float bleed = (1.0 - smoothstep(0.0, 1.25, e)) * (0.05 + 0.20 * smoothstep(0.45, 0.85, fibre)) * (1.0 - body);
+
+  // Streaks: lines of the felt that run dry, along the way of the pen.
+  float across = side / hw;
+  float wander = noise(float2(along / (hw * 5.0) + off, 7.3)) * 0.7;
+  float fine = noise(float2(along / (hw * 7.5) + off * 1.7, across * 6.5 + wander + off));
+  float finer = noise(float2(along / (hw * 3.4) + off * 2.3, across * 14.0 + wander + off * 0.7));
+  float line1 = fine * 0.62 + finer * 0.38;
+  float edgeSide = 0.10 * smoothstep(0.35, 1.0, across * end.z);
+  float dry = felt.y * speed * smoothstep(0.10, 0.70, s) + edgeSide * speed;
+  float gap = smoothstep(0.70 - dry * 0.42, 0.86 - dry * 0.30, line1 + (grain - 0.5) * 0.34);
+  gap *= smoothstep(0.02, 0.22, dry);
+
+  // How much ink lies here.
+  float ink = 0.86 + 0.20 * (line1 - 0.5) + 0.16 * (noise(p * 0.16 + off) - 0.5) + 0.10 * (grain - 0.5);
+  ink -= 0.10 * speed;
+  ink += 0.42 * start * felt.z + 0.46 * stop * felt.w;
+  ink += 0.13 * exp(-pow((d + 0.55) / 0.55, 2.0));
+  ink += 0.16 * (1.0 - still) * exp(-max(back, 0.0) / (hw * 5.0));
+  return max(ink * (1.0 - 0.80 * gap), 0.0) * body + bleed;
+}
+
+half4 main(float2 p) {
+  float grain = noise(p * 1.35 + 17.0) * 0.6 + noise(p * 3.1 + 5.0) * 0.4;
+  float fibre = noise(float2(p.x * 0.9 + p.y * 0.5, p.y * 1.7 - p.x * 0.6));
+  float a = layer(p, lineA, bendA, feltA, endA, head.x, rest.x, grain, fibre);
+  float b = layer(p, lineB, bendB, feltB, endB, head.y, rest.y, grain, fibre);
+  // Wet over ink that is already in the paper: darker, but not twice as dark.
+  float both = a + b - 0.32 * min(a, b);
+  float3 left = exp(-take * both * strength);
+  float low = min(left.r, min(left.g, left.b));
+  return half4(half3(left - low), half(1.0 - low));
+}

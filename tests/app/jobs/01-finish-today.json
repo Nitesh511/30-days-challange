@@ -1,0 +1,133 @@
+{
+ "url": "/",
+ "now": "2026-12-26T19:40",
+ "settle": 6000,
+ "out": ".look/tester",
+ "seed": {
+  "plan": {
+   "version": 1,
+   "startDay": "2026-12-22",
+   "tasks": [
+    {
+     "id": "t0",
+     "title": "Exercise",
+     "from": "2026-12-22"
+    },
+    {
+     "id": "t1",
+     "title": "Drink water",
+     "from": "2026-12-22"
+    },
+    {
+     "id": "t2",
+     "title": "Read",
+     "from": "2026-12-22"
+    }
+   ],
+   "done": {
+    "2026-12-22": [
+     "t0",
+     "t1",
+     "t2"
+    ],
+    "2026-12-23": [
+     "t0",
+     "t1",
+     "t2"
+    ],
+    "2026-12-24": [
+     "t0",
+     "t1",
+     "t2"
+    ],
+    "2026-12-25": [
+     "t0",
+     "t1",
+     "t2"
+    ]
+   },
+   "rest": [],
+   "reminder": {
+    "on": false,
+    "hour": 20,
+    "minute": 0
+   },
+   "sound": false
+  }
+ },
+ "steps": [
+  {
+   "shot": "01-open"
+  },
+  {
+   "js": "(()=>{let v;try{v=[...document.querySelectorAll('#root *')].filter(e=>{const r=e.getBoundingClientRect();return r.width&&(r.right>innerWidth+1||r.left<-1)&&e.innerText?.trim()}).map(e=>e.innerText.slice(0,30))}catch(e){v=String(e)}return (JSON.stringify(v)===\"[]\"?'ok   ':'FAIL ')+\"nothing wider than the screen\"+' -> '+JSON.stringify(v)})()"
+  },
+  {
+   "js": "(()=>{let v;try{v=[...document.querySelectorAll('[role=button],[role=checkbox],[role=switch],button,input')].filter(e=>!e.closest('[aria-hidden=true]')).filter(e=>{const r=e.getBoundingClientRect();return r.width&&(r.width<(innerWidth<350?41:44)||r.height<44||!(e.getAttribute('aria-label')||e.placeholder||e.textContent.trim()))}).map(e=>[e.getAttribute('aria-label')||e.textContent.slice(0,20),Math.round(e.getBoundingClientRect().width),Math.round(e.getBoundingClientRect().height)])}catch(e){v=String(e)}return (JSON.stringify(v)===\"[]\"?'ok   ':'FAIL ')+\"every button has a label and is at least 44 high and wide (41 wide for a square at 320)\"+' -> '+JSON.stringify(v)})()"
+  },
+  {
+   "tapLabel": "Exercise",
+   "wait": 500
+  },
+  {
+   "tapLabel": "Drink water",
+   "wait": 700,
+   "shot": "01-part"
+  },
+  {
+   "js": "(()=>{let v;try{v=(JSON.parse(localStorage.getItem('plan')||'null')?.done?.['2026-12-26']??[]).length}catch(e){v=String(e)}return (JSON.stringify(v)===\"2\"?'ok   ':'FAIL ')+\"two saved\"+' -> '+JSON.stringify(v)})()"
+  },
+  {
+   "js": "(()=>{let v;try{v=(document.body.innerText.includes(\"Done for today\")||[...document.querySelectorAll('[aria-label]')].some(e=>e.getAttribute('aria-label').includes(\"Done for today\")))}catch(e){v=String(e)}return (JSON.stringify(v)===\"false\"?'ok   ':'FAIL ')+\"not finished yet\"+' -> '+JSON.stringify(v)})()"
+  },
+  {
+   "tapLabel": "Read",
+   "wait": 250,
+   "shot": "01-x-a"
+  },
+  {
+   "wait": 150,
+   "shot": "01-x-b"
+  },
+  {
+   "wait": 300,
+   "shot": "01-x-c"
+  },
+  {
+   "wait": 2500,
+   "shot": "01-after"
+  },
+  {
+   "js": "(()=>{let v;try{v=(document.body.innerText.includes(\"Done for today\")||[...document.querySelectorAll('[aria-label]')].some(e=>e.getAttribute('aria-label').includes(\"Done for today\")))}catch(e){v=String(e)}return (JSON.stringify(v)===\"true\"?'ok   ':'FAIL ')+\"says done\"+' -> '+JSON.stringify(v)})()"
+  },
+  {
+   "js": "(()=>{let v;try{v=(document.body.innerText.includes(\"5 days in a row\")||[...document.querySelectorAll('[aria-label]')].some(e=>e.getAttribute('aria-label').includes(\"5 days in a row\")))}catch(e){v=String(e)}return (JSON.stringify(v)===\"true\"?'ok   ':'FAIL ')+\"5 in a row\"+' -> '+JSON.stringify(v)})()"
+  },
+  {
+   "js": "(()=>{let v;try{v=(JSON.parse(localStorage.getItem('plan')||'null')?.done?.['2026-12-26']??[]).length}catch(e){v=String(e)}return (JSON.stringify(v)===\"3\"?'ok   ':'FAIL ')+\"all saved\"+' -> '+JSON.stringify(v)})()"
+  },
+  {
+   "tapLabel": "Read",
+   "wait": 1200,
+   "shot": "01-uncrossed"
+  },
+  {
+   "js": "(()=>{let v;try{v=(JSON.parse(localStorage.getItem('plan')||'null')?.done?.['2026-12-26']??[]).length}catch(e){v=String(e)}return (JSON.stringify(v)===\"2\"?'ok   ':'FAIL ')+\"uncrossed\"+' -> '+JSON.stringify(v)})()"
+  },
+  {
+   "js": "(()=>{let v;try{v=(document.body.innerText.includes(\"Done for today\")||[...document.querySelectorAll('[aria-label]')].some(e=>e.getAttribute('aria-label').includes(\"Done for today\")))}catch(e){v=String(e)}return (JSON.stringify(v)===\"false\"?'ok   ':'FAIL ')+\"no longer says done\"+' -> '+JSON.stringify(v)})()"
+  },
+  {
+   "tapLabel": "Read",
+   "wait": 2500
+  },
+  {
+   "js": "void location.reload()",
+   "wait": 7000,
+   "shot": "01-reopened"
+  },
+  {
+   "js": "(()=>{let v;try{v=(document.body.innerText.includes(\"26 December, today, finished\")||[...document.querySelectorAll('[aria-label]')].some(e=>e.getAttribute('aria-label').includes(\"26 December, today, finished\")))}catch(e){v=String(e)}return (JSON.stringify(v)===\"true\"?'ok   ':'FAIL ')+\"still finished\"+' -> '+JSON.stringify(v)})()"
+  }
+ ]
+}
